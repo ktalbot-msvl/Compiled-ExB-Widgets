@@ -3,7 +3,7 @@
   "label": "Advanced Feature Info",
   "type": "widget",
   "version": "1.1.0",
-  "exbVersion": "1.21.0",
+  "exbVersion": "1.19.0",
   "lastUpdated": "2026-10-19",
   "author": "Wei Liu, Marysville GIS",
   "description": "Shows popup information from map clicks and spatial intersections from a single message action shared by compatible Experience Builder widgets.",
