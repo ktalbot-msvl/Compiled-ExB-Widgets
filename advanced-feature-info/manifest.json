@@ -1,0 +1,30 @@
+{
+  "name": "advanced-feature-info",
+  "label": "Advanced Feature Info",
+  "type": "widget",
+  "version": "1.1.0",
+  "exbVersion": "1.21.0",
+  "lastUpdated": "2026-10-19",
+  "author": "Wei Liu",
+  "description": "Shows popup information from map clicks and spatial intersections from a single message action shared by compatible Experience Builder widgets.",
+  "copyright": "",
+  "license": "",
+  "dependency": [
+    "jimu-arcgis"
+  ],
+  "translatedLocales": [
+    "en"
+  ],
+  "defaultSize": {
+    "width": 400,
+    "height": 300
+  },
+  "messageActions": [
+    {
+      "name": "unified-selection",
+      "label": "Show Feature Information",
+      "uri": "actions/unified-selection-action"
+    }
+  ],
+  "properties": {}
+}
