@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marysville GIS - Compiled ExB Widgets</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e5e7eb; gap: 12px; }
+    code { font-size: 0.85rem; word-break: break-all; }
+    button { padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h2>Compiled Experience Builder Widgets</h2>
+  <div id="list">Loading manifests...</div>
+
+  <script>
+    const owner = "ktalbot-msvl";
+    const repo = "Compiled-ExB-Widgets";
+    const branch = "main"; // change to "gh-pages" if deploying from gh-pages branch
+    const baseUrl = `https://${owner}.github.io/${repo}/`;
+
+    fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`)
+      .then(r => r.json())
+      .then(data => {
+        const manifests = (data.tree || [])
+          .filter(item => item.path.endsWith("/manifest.json"))
+          .map(item => baseUrl + item.path);
+
+        const container = document.getElementById("list");
+        if (!manifests.length) {
+          container.textContent = "No manifest.json files found.";
+          return;
+        }
+
+        container.innerHTML = manifests.map(url => `
+          <div class="row">
+            <code>${url}</code>
+            <button onclick="navigator.clipboard.writeText('${url}'); this.textContent='Copied!'; setTimeout(() => this.textContent='Copy URL', 1500)">
+              Copy URL
+            </button>
+          </div>
+        `).join("");
+      });
+  </script>
+</body>
+</html>
